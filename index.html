@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brain Tumor Detection</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            text-align:center;
+            padding-top:60px;
+        }
+
+        .container{
+            width:500px;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            color:#2c3e50;
+        }
+
+        input[type=file]{
+            margin:20px;
+        }
+
+        button{
+            padding:12px 25px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+            background:#3498db;
+            color:white;
+        }
+
+        button:hover{
+            opacity:0.9;
+        }
+
+        #preview{
+            margin-top:20px;
+            border-radius:10px;
+            max-width:250px;
+            display:block;
+            margin-left:auto;
+            margin-right:auto;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🧠 Brain Tumor Detection</h1>
+
+<p>Upload an MRI scan to classify the tumor type.</p>
+
+<form action="/predict" method="post" enctype="multipart/form-data">
+
+<input type="file" name="image" required>
+
+<br><br>
+
+<img id="preview">
+
+<br><br>
+
+<button type="submit">Predict</button>
+
+</form>
+
+</div>
+
+<script>
+document.querySelector('input[type=file]').onchange = function(evt){
+    const [file] = evt.target.files;
+
+    if(file){
+        document.getElementById('preview').src =
+        URL.createObjectURL(file);
+    }
+}
+</script>
+
+</body>
+</html>
